@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Bài 6 — Hoạt động Post-test: Điền khuyết, Nối cột, Tự luận ngắn</title>
+<style>
+  :root{
+    --bg:#0a1626;
+    --bg2:#0e1f38;
+    --panel:#12263f;
+    --panel2:#16304f;
+    --line:#2a4a6e;
+    --ink:#f2f6fb;
+    --muted:#b9c9dc;
+    --faint:#8fa6bf;
+    --amber:#f5b942;
+    --amber-soft:#3a2c10;
+    --red:#ff6b5e;
+    --green:#3ecf8e;
+    --green-soft:#0e3527;
+    --red-soft:#3d1712;
+    --focus:#ffd97a;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 480px at 85% -80px, rgba(245,185,66,.14), transparent 60%),
+      radial-gradient(700px 500px at -120px 30%, rgba(38,92,150,.35), transparent 60%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 340px);
+    color:var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  button, input, textarea{font:inherit; color:inherit}
+  button, [role="button"], input, textarea{min-height:2.25rem}
+  :focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+  .wrap{max-width:880px; margin:0 auto; padding:20px 16px 48px}
+
+  /* ---------- Hero ---------- */
+  .hero-scene{
+    border:1px solid var(--line);
+    border-radius:18px 18px 6px 6px;
+    overflow:hidden;
+    background:#081222;
+  }
+  .hero-scene svg{display:block; width:100%; height:auto}
+  .hero-caption{
+    font-size:.78rem; color:var(--faint);
+    padding:8px 14px 10px; background:#0a1a30;
+    border-top:1px solid var(--line);
+  }
+  h1{
+    font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+    font-size:clamp(1.55rem, 5.4vw, 2.3rem);
+    line-height:1.25; font-weight:700;
+    margin:22px 0 8px;
+  }
+  .lede{color:var(--muted); margin:0 0 6px; max-width:46em}
+
+  /* ---------- Activity cards ---------- */
+  section.act{
+    background:linear-gradient(180deg, var(--panel2), var(--panel));
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 18px 22px;
+    margin-top:26px;
+  }
+  .act-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .act-tag{
+    flex:none;
+    background:var(--amber); color:#241a02;
+    font-weight:800; font-size:.85rem;
+    padding:3px 12px; border-radius:999px;
+  }
+  h2{font-size:1.22rem; margin:0; line-height:1.35}
+  .act-meta{color:var(--faint); font-size:.85rem; margin:4px 0 0}
+  .de-bai{
+    margin-top:14px;
+    background:rgba(245,185,66,.09);
+    border:1px solid rgba(245,185,66,.45);
+    border-radius:10px;
+    padding:12px 14px;
+  }
+  .de-bai .db-label{
+    display:block; font-weight:700; color:var(--amber);
+    font-size:.8rem; letter-spacing:.06em; text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .de-bai p{margin:0}
+
+  /* ---------- HĐ4 ---------- */
+  .passage{
+    background:rgba(6,16,30,.55);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-top:16px;
+    line-height:2.15;
+  }
+  .passage h3{margin:0 0 6px; font-size:1rem; color:var(--amber)}
+  .blank-wrap{display:inline-flex; flex-direction:column; vertical-align:middle; margin:0 2px}
+  .blank-row{display:inline-flex; align-items:center; gap:4px}
+  .blank-num{font-weight:700; color:var(--amber); font-size:.85em}
+  input.blank{
+    width:8.2em; max-width:38vw;
+    background:#0a1c33; border:1.5px solid var(--line);
+    border-radius:8px; padding:4px 8px; text-align:center;
+    font-weight:600;
+  }
+  input.blank.ok{border-color:var(--green); background:var(--green-soft)}
+  input.blank.bad{border-color:var(--red); background:var(--red-soft)}
+  .blank-hint{display:none; font-size:.78rem; line-height:1.45; color:#ffb3ab; max-width:16em}
+  .blank-hint.show{display:block}
+  .blank-mark{font-weight:800; width:1.1em; text-align:center}
+  .blank-mark.ok{color:var(--green)}
+  .blank-mark.bad{color:var(--red)}
+
+  .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; align-items:center}
+  .btn{
+    border:1.5px solid var(--amber);
+    background:var(--amber); color:#241a02;
+    font-weight:700; border-radius:10px;
+    padding:9px 20px; cursor:pointer; min-height:44px;
+  }
+  .btn:hover{background:#ffc95e}
+  .btn.ghost{background:transparent; color:var(--amber)}
+  .btn.ghost:hover{background:var(--amber-soft)}
+  .score-line{font-weight:700; font-size:1.02rem}
+  .score-line .good{color:var(--green)}
+  .note-box{
+    display:none; margin-top:14px;
+    border:1px solid var(--line); border-radius:10px;
+    background:rgba(6,16,30,.55); padding:12px 14px; color:var(--muted);
+  }
+  .note-box.show{display:block}
+  .note-box strong{color:var(--ink)}
+
+  /* ---------- HĐ5 ---------- */
+  .match-part{margin-top:20px}
+  .match-part h3{margin:0 0 4px; font-size:1.02rem; color:var(--amber)}
+  .match-status{font-size:.88rem; color:var(--muted); margin:0 0 10px; min-height:1.4em}
+  .match-status .warn{color:#ffb3ab}
+  .match-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .match-col{display:flex; flex-direction:column; gap:8px}
+  .match-col .col-label{font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--faint)}
+  .m-item{
+    text-align:left; width:100%;
+    background:#0d2138; border:1.5px solid var(--line);
+    border-radius:10px; padding:9px 11px;
+    font-size:.88rem; line-height:1.45; cursor:pointer;
+    display:flex; gap:8px; align-items:flex-start;
+    min-height:44px;
+  }
+  .m-item .k{
+    flex:none; font-weight:800; color:var(--amber);
+    background:rgba(245,185,66,.14); border-radius:6px;
+    padding:0 7px; font-size:.82rem; line-height:1.7;
+  }
+  .m-item.selected{border-color:var(--amber); background:#1b3355; box-shadow:0 0 0 2px rgba(245,185,66,.35)}
+  .m-item.matched{border-color:var(--green); background:var(--green-soft); cursor:default}
+  .m-item.matched .k{background:var(--green); color:#06231a}
+  .m-item.shake{animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  @media (prefers-reduced-motion: reduce){
+    .m-item.shake{animation:none}
+  }
+
+  /* ---------- HĐ6 ---------- */
+  .case{margin-top:20px; border-top:1px dashed var(--line); padding-top:16px}
+  .case:first-of-type{border-top:none; padding-top:4px}
+  .case h3{margin:0 0 6px; font-size:1.02rem; color:var(--amber)}
+  .case .case-text{
+    background:rgba(6,16,30,.55); border:1px solid var(--line);
+    border-radius:10px; padding:12px 14px; margin:0 0 12px; color:var(--ink);
+  }
+  textarea.answer{
+    width:100%; min-height:120px; resize:vertical;
+    background:#0a1c33; border:1.5px solid var(--line);
+    border-radius:10px; padding:10px 12px; line-height:1.55;
+  }
+  .model{
+    display:none; margin-top:14px;
+    border:1px solid rgba(62,207,142,.5); border-radius:10px;
+    background:var(--green-soft); padding:12px 14px;
+  }
+  .model.show{display:block}
+  .model .m-label{display:block; font-weight:700; color:var(--green); margin-bottom:4px}
+  .model p{margin:0}
+  .self-score{display:none; margin-top:16px}
+  .self-score.show{display:block}
+  .self-score h4{margin:0 0 8px; font-size:.95rem}
+  .crit{margin-bottom:12px}
+  .crit .crit-label{font-size:.9rem; color:var(--muted); margin-bottom:6px}
+  .crit .crit-label b{color:var(--ink)}
+  .pts{display:flex; gap:6px; flex-wrap:wrap}
+  .pts button{
+    min-width:44px; min-height:44px; padding:6px 0;
+    border-radius:9px; border:1.5px solid var(--line);
+    background:#0d2138; cursor:pointer; font-weight:700;
+  }
+  .pts button.on{border-color:var(--amber); background:var(--amber); color:#241a02}
+  .case-total{font-weight:700; margin-top:4px}
+  .case-total span{color:var(--amber)}
+
+  @media (max-width:480px){
+    .wrap{padding:14px 12px 40px}
+    section.act{padding:16px 13px 18px}
+    .m-item{font-size:.82rem; padding:8px 9px}
+    input.blank{width:7.4em}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Minh họa tự vẽ bằng SVG: vỉ thuốc ngủ và phòng cấp cứu ban đêm -->
+  <div class="hero-scene" aria-hidden="true">
+    <svg viewBox="0 0 880 240" role="img" aria-label="Minh họa vỉ thuốc ngủ trong phòng cấp cứu ban đêm">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0d2440"/>
+          <stop offset="1" stop-color="#081426"/>
+        </linearGradient>
+        <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffd97a" stop-opacity="0.85"/>
+          <stop offset="1" stop-color="#ffd97a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="blister" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#33517a"/>
+          <stop offset="1" stop-color="#1b3355"/>
+        </linearGradient>
+      </defs>
+      <rect width="880" height="240" fill="url(#sky)"/>
+      <!-- Trăng và sao -->
+      <circle cx="788" cy="42" r="20" fill="#f7ead0"/>
+      <circle cx="780" cy="36" r="17" fill="#0d2440"/>
+      <g fill="#cfe0f2" opacity="0.8">
+        <circle cx="60" cy="34" r="2"/><circle cx="150" cy="58" r="1.6"/>
+        <circle cx="300" cy="28" r="1.8"/><circle cx="470" cy="48" r="1.5"/>
+        <circle cx="620" cy="30" r="2"/><circle cx="700" cy="70" r="1.4"/>
+      </g>
+      <!-- Đèn cấp cứu vàng ấm -->
+      <circle cx="440" cy="86" r="86" fill="url(#lamp)"/>
+      <rect x="428" y="18" width="24" height="10" rx="3" fill="#f5b942"/>
+      <path d="M440 28 L416 84 L464 84 Z" fill="#f5b942" opacity="0.28"/>
+      <circle cx="440" cy="88" r="9" fill="#ffd97a"/>
+      <!-- Giường bệnh mờ ở hậu cảnh -->
+      <g opacity="0.5" fill="none" stroke="#7fa3c8" stroke-width="4" stroke-linecap="round">
+        <path d="M96 176 h150"/>
+        <path d="M110 176 v-26 h66 v26"/>
+        <path d="M104 202 v-26 M238 202 v-26"/>
+        <circle cx="128" cy="140" r="10"/>
+      </g>
+      <!-- Xe đẩy cấp cứu mờ -->
+      <g opacity="0.5" fill="none" stroke="#7fa3c8" stroke-width="4" stroke-linecap="round">
+        <rect x="600" y="128" width="86" height="44" rx="5"/>
+        <path d="M612 190 l10-18 M674 190 l-10-18"/>
+        <circle cx="616" cy="198" r="7"/><circle cx="670" cy="198" r="7"/>
+        <path d="M643 138 v24 M631 150 h24" stroke="#ff8a7d"/>
+      </g>
+      <!-- Vỉ thuốc ngủ phía trước -->
+      <g transform="rotate(-7 250 150)">
+        <rect x="150" y="96" width="210" height="118" rx="14" fill="url(#blister)" stroke="#5f83ad" stroke-width="2"/>
+        <g fill="#e9eef5" stroke="#9db8d4" stroke-width="1.5">
+          <circle cx="186" cy="126" r="15"/><circle cx="236" cy="126" r="15"/><circle cx="286" cy="126" r="15"/><circle cx="330" cy="126" r="15"/>
+          <circle cx="186" cy="176" r="15"/><circle cx="236" cy="176" r="15"/><circle cx="286" cy="176" r="15"/>
+        </g>
+        <g stroke="#8fa6bf" stroke-width="2">
+          <path d="M174 126 h24 M224 126 h24 M274 126 h24 M318 126 h24 M174 176 h24 M224 176 h24 M274 176 h24"/>
+        </g>
+        <circle cx="330" cy="176" r="15" fill="#f5b942" stroke="#c98f1d" stroke-width="1.5"/>
+        <path d="M319 176 h22" stroke="#7a5510" stroke-width="2"/>
+      </g>
+      <!-- Viên thuốc lẻ -->
+      <g transform="rotate(24 540 168)">
+        <rect x="492" y="152" width="96" height="34" rx="17" fill="#e9eef5" stroke="#9db8d4" stroke-width="2"/>
+        <path d="M540 152 v34" stroke="#9db8d4" stroke-width="2"/>
+        <path d="M540 152 h24 a17 17 0 0 1 0 34 h-24 z" fill="#ff6b5e" opacity="0.85"/>
+      </g>
+      <rect y="226" width="880" height="14" fill="#050d18"/>
+    </svg>
+    <div class="hero-caption">Hình minh họa: vỉ thuốc ngủ trong phòng cấp cứu ban đêm — ảnh minh họa chung, không phải ảnh ca bệnh thật.</div>
+  </div>
+
+  <h1>Bài 6 — Hoạt động Post-test: Điền khuyết, Nối cột, Tự luận ngắn</h1>
+  <p class="lede">Đã làm xong Post-test? Củng cố thêm bằng ba hoạt động không trắc nghiệm — điền đúng số liệu, nối đúng cặp, và viết phương án xử trí của chính bạn.</p>
+
+  <!-- ================= HĐ4 ================= -->
+  <section class="act" aria-labelledby="hd4-title">
+    <div class="act-head">
+      <span class="act-tag">HĐ4</span>
+      <h2 id="hd4-title">Điền số liệu còn thiếu</h2>
+    </div>
+    <p class="act-meta">Mục tiêu LO2, LO4, LO8 · khoảng 10 phút · mỗi chỗ trống đúng 1 điểm (tối đa 8 điểm)</p>
+    <div class="de-bai">
+      <span class="db-label">Đề bài</span>
+      <p>Điền từ hoặc số còn thiếu vào 8 chỗ trống trong 2 đoạn văn dưới đây. Mỗi chỗ trống có một đáp án đúng theo bài giảng.</p>
+    </div>
+
+    <div class="passage">
+      <h3>Đoạn A — Tính chất và tác dụng</h3>
+      <p style="margin:0">Các barbiturat thăng hoa trong chân không ở
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[1]</span><input class="blank" id="b1" type="text" autocomplete="off" aria-label="Chỗ trống 1: nhiệt độ thăng hoa trong chân không" /><span class="blank-mark" data-mark="1"></span></span><span class="blank-hint" data-hint="1">Chưa đúng — xem lại mục 6.1 (tính chất của barbiturat).</span></span>,
+        điểm nóng chảy thay đổi từ
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[2]</span><input class="blank" id="b2" type="text" autocomplete="off" aria-label="Chỗ trống 2: khoảng điểm nóng chảy" /><span class="blank-mark" data-mark="2"></span></span><span class="blank-hint" data-hint="2">Chưa đúng — xem lại mục 6.1 (tính chất của barbiturat).</span></span>;
+        nhóm tác dụng dài gây ngủ trong
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[3]</span><input class="blank" id="b3" type="text" autocomplete="off" aria-label="Chỗ trống 3: thời gian gây ngủ của nhóm tác dụng dài" /><span class="blank-mark" data-mark="3"></span></span><span class="blank-hint" data-hint="3">Chưa đúng — xem lại mục 6.2 (phân nhóm theo thời gian tác dụng).</span></span>,
+        nhóm tác dụng rất ngắn gây ngủ trong
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[4]</span><input class="blank" id="b4" type="text" autocomplete="off" aria-label="Chỗ trống 4: thời gian gây ngủ của nhóm tác dụng rất ngắn" /><span class="blank-mark" data-mark="4"></span></span><span class="blank-hint" data-hint="4">Chưa đúng — xem lại mục 6.2 (phân nhóm theo thời gian tác dụng).</span></span>;
+        barbital đào thải qua nước tiểu với
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[5]</span><input class="blank" id="b5" type="text" autocomplete="off" aria-label="Chỗ trống 5: tỉ lệ barbital đào thải nguyên dạng" /><span class="blank-mark" data-mark="5"></span></span><span class="blank-hint" data-hint="5">Chưa đúng — xem lại mục 6.2 (thải trừ của barbital).</span></span>
+        nguyên dạng, hexobarbital đào thải
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[6]</span><input class="blank" id="b6" type="text" autocomplete="off" aria-label="Chỗ trống 6: tỉ lệ hexobarbital đào thải nguyên dạng" /><span class="blank-mark" data-mark="6"></span></span><span class="blank-hint" data-hint="6">Chưa đúng — xem lại mục 6.2 (thải trừ của hexobarbital).</span></span>
+        nguyên dạng.</p>
+    </div>
+
+    <div class="passage">
+      <h3>Đoạn B — Kiểm nghiệm</h3>
+      <p style="margin:0">Phản ứng Parris có độ nhạy
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[7]</span><input class="blank" id="b7" type="text" autocomplete="off" aria-label="Chỗ trống 7: độ nhạy của phản ứng Parris" /><span class="blank-mark" data-mark="7"></span></span><span class="blank-hint" data-hint="7">Chưa đúng — xem lại mục 6.6.1 (phản ứng Parris).</span></span>;
+        phương pháp so màu đo độ hấp thu ở bước sóng
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[8]</span><input class="blank" id="b8" type="text" autocomplete="off" aria-label="Chỗ trống 8: bước sóng của phương pháp so màu" /><span class="blank-mark" data-mark="8"></span></span><span class="blank-hint" data-hint="8">Chưa đúng — xem lại mục 6.6.2 (phương pháp so màu).</span></span>.</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="hd4-check" type="button">Kiểm tra</button>
+      <button class="btn ghost" id="hd4-reset" type="button">Làm lại</button>
+      <span class="score-line" id="hd4-score" aria-live="polite"></span>
+    </div>
+    <div class="note-box" id="hd4-note">
+      <strong>Lưu ý hay nhầm:</strong> Hai khoảng nhiệt độ (thăng hoa 170–180°C và nóng chảy 100–190°C) — học theo cặp “hiện tượng – khoảng nhiệt độ”; hai tỉ lệ thải trừ (barbital 65–80% và hexobarbital 15–20%) — học theo cặp “thuốc – tỉ lệ”; 0,03 mg là độ nhạy của phản ứng Parris (định tính), 565 nm là bước sóng của phương pháp so màu (định lượng).
+    </div>
+  </section>
+
+  <!-- ================= HĐ5 ================= -->
+  <section class="act" aria-labelledby="hd5-title">
+    <div class="act-head">
+      <span class="act-tag">HĐ5</span>
+      <h2 id="hd5-title">Nối đúng cặp</h2>
+    </div>
+    <p class="act-meta">Mục tiêu LO5, LO8 · khoảng 10 phút · mỗi cặp đúng 1 điểm (tối đa 12 điểm)</p>
+    <div class="de-bai">
+      <span class="db-label">Đề bài</span>
+      <p>Nối mỗi ý ở Cột A với đúng một ý ở Cột B. Mỗi phần có 2 ý ở Cột B không được dùng đến — đó là các ý gây nhiễu. Cách nối: chạm một ý ở Cột A rồi chạm một ý ở Cột B (trên máy tính có thể kéo – thả ý Cột A vào ý Cột B).</p>
+    </div>
+
+    <div class="match-part" id="partA">
+      <h3>Phần A — Nối triệu chứng với hệ cơ quan</h3>
+      <p class="match-status" data-status></p>
+      <div class="match-grid">
+        <div class="match-col" data-col="a">
+          <span class="col-label">Cột A — Triệu chứng</span>
+          <button type="button" class="m-item" data-a="1"><span class="k">1</span><span>Buồn ngủ, mất dần phản xạ</span></button>
+          <button type="button" class="m-item" data-a="2"><span class="k">2</span><span>Đồng tử giãn nhưng còn phản xạ với ánh sáng</span></button>
+          <button type="button" class="m-item" data-a="3"><span class="k">3</span><span>Giãn mạch da và hạ thân nhiệt</span></button>
+          <button type="button" class="m-item" data-a="4"><span class="k">4</span><span>Nhịp thở chậm và nông, giảm thông khí phế nang</span></button>
+          <button type="button" class="m-item" data-a="5"><span class="k">5</span><span>Huyết áp hạ, trụy tim mạch</span></button>
+          <button type="button" class="m-item" data-a="6"><span class="k">6</span><span>Hôn mê và chết do liệt hô hấp, phù não, suy thận cấp</span></button>
+        </div>
+        <div class="match-col" data-col="b">
+          <span class="col-label">Cột B — Hệ cơ quan</span>
+          <button type="button" class="m-item" data-b="e"><span class="k">e</span><span>Tuần hoàn</span></button>
+          <button type="button" class="m-item" data-b="a"><span class="k">a</span><span>Thần kinh trung ương, ý thức</span></button>
+          <button type="button" class="m-item" data-b="g"><span class="k">g</span><span>Tác dụng phụ của phenobarbital</span></button>
+          <button type="button" class="m-item" data-b="d"><span class="k">d</span><span>Hô hấp</span></button>
+          <button type="button" class="m-item" data-b="b"><span class="k">b</span><span>Mắt (đồng tử)</span></button>
+          <button type="button" class="m-item" data-b="h"><span class="k">h</span><span>Ngộ độc mạn do lạm dụng</span></button>
+          <button type="button" class="m-item" data-b="f"><span class="k">f</span><span>Kết cục của ngộ độc cấp</span></button>
+          <button type="button" class="m-item" data-b="c"><span class="k">c</span><span>Da và chuyển hóa chung</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="match-part" id="partB">
+      <h3>Phần B — Nối phương pháp kiểm nghiệm với đặc điểm</h3>
+      <p class="match-status" data-status></p>
+      <div class="match-grid">
+        <div class="match-col" data-col="a">
+          <span class="col-label">Cột A — Phương pháp kiểm nghiệm</span>
+          <button type="button" class="m-item" data-a="1"><span class="k">1</span><span>Thuốc thử Millon</span></button>
+          <button type="button" class="m-item" data-a="2"><span class="k">2</span><span>H₂SO₄</span></button>
+          <button type="button" class="m-item" data-a="3"><span class="k">3</span><span>Phản ứng Parris</span></button>
+          <button type="button" class="m-item" data-a="4"><span class="k">4</span><span>Sắc ký lớp mỏng</span></button>
+          <button type="button" class="m-item" data-a="5"><span class="k">5</span><span>Phương pháp so màu</span></button>
+          <button type="button" class="m-item" data-a="6"><span class="k">6</span><span>Sắc ký khí</span></button>
+        </div>
+        <div class="match-col" data-col="b">
+          <span class="col-label">Cột B — Đặc điểm</span>
+          <button type="button" class="m-item" data-b="d"><span class="k">d</span><span>Silicagel G, hệ dung môi isopropyl – cloroform – ammoniac đậm đặc (90:90:20)</span></button>
+          <button type="button" class="m-item" data-b="a"><span class="k">a</span><span>Kết tủa trắng ngả sang xám</span></button>
+          <button type="button" class="m-item" data-b="h"><span class="k">h</span><span>Phổ UV phụ thuộc vào pH của dung dịch</span></button>
+          <button type="button" class="m-item" data-b="f"><span class="k">f</span><span>Định lượng trong mẫu huyết tương hoặc huyết thanh, chiết với cloroform, so với chuẩn</span></button>
+          <button type="button" class="m-item" data-b="c"><span class="k">c</span><span>Phức hồng với cobalt nitrat và diethylamin trong methanol, độ nhạy 0,03 mg</span></button>
+          <button type="button" class="m-item" data-b="g"><span class="k">g</span><span>Tạo muối không tan với Ag⁺ và Hg²⁺</span></button>
+          <button type="button" class="m-item" data-b="b"><span class="k">b</span><span>Các tinh thể đặc trưng của các barbiturat</span></button>
+          <button type="button" class="m-item" data-b="e"><span class="k">e</span><span>Đo độ hấp thu ở 565 nm, so với mẫu chuẩn</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" id="hd5-reset" type="button">Làm lại HĐ5</button>
+      <span class="score-line" id="hd5-score" aria-live="polite">Điểm HĐ5: 0/12</span>
+    </div>
+    <div class="note-box" id="hd5-note">
+      <strong>Mẹo học:</strong> Mỗi triệu chứng gắn với một hệ cơ quan, mỗi phương pháp kiểm nghiệm gắn với một đặc điểm riêng — học thuộc theo cặp “triệu chứng – hệ cơ quan” và “phương pháp – đặc điểm”.
+    </div>
+  </section>
+
+  <!-- ================= HĐ6 ================= -->
+  <section class="act" aria-labelledby="hd6-title">
+    <div class="act-head">
+      <span class="act-tag">HĐ6</span>
+      <h2 id="hd6-title">Ca trực cấp cứu: viết phương án</h2>
+    </div>
+    <p class="act-meta">Mục tiêu LO6, LO8 · khoảng 15 phút · tự chấm theo 3 tiêu chí, mỗi tình huống 10 điểm (3/4/3)</p>
+    <div class="de-bai">
+      <span class="db-label">Đề bài</span>
+      <p>Viết phương án xử trí (3–5 câu) cho Tình huống 1 và viết cách giải thích kết quả xét nghiệm (3–5 câu) cho Tình huống 2. Tình huống đều là giả định, không phải ca bệnh thật.</p>
+    </div>
+
+    <div class="case" data-case="1">
+      <h3>Tình huống 1 — Người bệnh ngộ độc cấp thuốc ngủ, đã hôn mê</h3>
+      <p class="case-text">Người bệnh ngộ độc cấp thuốc ngủ, đã hôn mê: buồn ngủ, mất dần phản xạ, nhịp thở chậm và nông, huyết áp hạ. Hãy viết phương án xử trí của bạn (3–5 câu), trả lời: (a) trình tự xử trí gồm những bước nào; (b) rửa dạ dày bằng dung dịch nào và cho uống gì để hấp phụ độc chất; (c) tăng đào thải bằng những biện pháp nào, nêu dung dịch và liều lượng.</p>
+      <textarea class="answer" rows="5" placeholder="Viết phương án xử trí của bạn (3–5 câu)…"></textarea>
+      <div class="actions">
+        <button class="btn" type="button" data-show-model>Xem đáp án mẫu</button>
+      </div>
+      <div class="model">
+        <span class="m-label">Đáp án mẫu — Tình huống 1</span>
+        <p>Loại bỏ chất độc; rửa dạ dày bằng NaCl 0,9% hoặc KMnO₄ 0,1% ngay cả khi ngộ độc từ lâu, lấy dịch rửa dạ dày để tìm độc chất; cho uống than hoạt để hấp phụ độc chất hoặc cho uống sorbitol 1–2 g/kg. Đảm bảo thông khí: đặt ống nội khí quản, hút đờm, hô hấp nhân tạo, mở khí quản nếu cần. Tăng đào thải: gây lợi tiểu cưỡng bức bằng cách truyền NaCl 0,9% hoặc glucose 5% (4–6 lít/ngày); lợi niệu thẩm thấu bằng cách truyền tĩnh mạch chậm dung dịch manitol 100 g/L; kiềm hóa huyết tương bằng cách truyền tĩnh mạch dung dịch NaHCO₃ 1,4% (0,5–1 lít); lọc ngoài thận.</p>
+      </div>
+      <div class="self-score">
+        <h4>Tự chấm theo 3 tiêu chí (chạm để chọn điểm từng tiêu chí)</h4>
+        <div class="crit" data-max="3">
+          <div class="crit-label"><b>Tiêu chí 1 — tối đa 3 điểm:</b> Đúng trình tự xử trí</div>
+          <div class="pts"></div>
+        </div>
+        <div class="crit" data-max="4">
+          <div class="crit-label"><b>Tiêu chí 2 — tối đa 4 điểm:</b> Đúng dung dịch, liều lượng</div>
+          <div class="pts"></div>
+        </div>
+        <div class="crit" data-max="3">
+          <div class="crit-label"><b>Tiêu chí 3 — tối đa 3 điểm:</b> Đúng căn cứ từ bài giảng (số liệu, nguyên tắc) và diễn đạt rõ ràng</div>
+          <div class="pts"></div>
+        </div>
+        <p class="case-total">Tổng điểm tự chấm Tình huống 1: <span data-total>—/10</span></p>
+      </div>
+    </div>
+
+    <div class="case" data-case="2">
+      <h3>Tình huống 2 — Phòng xét nghiệm báo kết quả</h3>
+      <p class="case-text">Nạn nhân uống thuốc ngủ, mẫu phủ tạng tìm thấy vài centigam barbiturat; tỉ số (barbiturat/máu)/(barbiturat/gan) khoảng 1, nạn nhân uống thuốc cách đây 5 giờ. Hãy viết cách giải thích kết quả của bạn (3–5 câu), trả lời: (a) tỉ số khoảng 1 gợi ý điều gì khi nạn nhân uống thuốc cách đây 5 giờ; (b) lượng barbiturat tìm thấy trong phủ tạng gợi ý liều uống là bao nhiêu; (c) vì sao không kết luận ngộ độc bằng nồng độ barbiturat trong máu.</p>
+      <textarea class="answer" rows="5" placeholder="Viết cách giải thích kết quả của bạn (3–5 câu)…"></textarea>
+      <div class="actions">
+        <button class="btn" type="button" data-show-model>Xem đáp án mẫu</button>
+      </div>
+      <div class="model">
+        <span class="m-label">Đáp án mẫu — Tình huống 2</span>
+        <p>Tỉ số (barbiturat/máu)/(barbiturat/gan) khoảng 1 gợi ý ngộ độc trường diễn, vì nạn nhân uống thuốc cách đây 5 giờ nên tỉ số còn giá trị (tỉ số mất giá trị khi đã uống từ 12–15 giờ trở lên). Lượng barbiturat tìm thấy trong phủ tạng là vài centigam nên liều uống không quá 2 gam (theo Kohn-Abrest). Không kết luận ngộ độc bằng nồng độ barbiturat trong máu vì việc xác định nồng độ không có cơ sở kết luận ngộ độc (do nồng độ gây độc thay đổi tùy loại barbiturat) — cần xác định rõ barbiturat loại nào, đồng thời xem xét sự nhạy cảm của từng cá thể và sự có mặt các chất làm tăng tác dụng của barbiturat (rượu, morphin, clopromazin…).</p>
+      </div>
+      <div class="self-score">
+        <h4>Tự chấm theo 3 tiêu chí (chạm để chọn điểm từng tiêu chí)</h4>
+        <div class="crit" data-max="3">
+          <div class="crit-label"><b>Tiêu chí 1 — tối đa 3 điểm:</b> Đúng cách giải thích tỉ số và lượng thuốc trong phủ tạng</div>
+          <div class="pts"></div>
+        </div>
+        <div class="crit" data-max="4">
+          <div class="crit-label"><b>Tiêu chí 2 — tối đa 4 điểm:</b> Đúng ngưỡng liều uống theo Kohn-Abrest</div>
+          <div class="pts"></div>
+        </div>
+        <div class="crit" data-max="3">
+          <div class="crit-label"><b>Tiêu chí 3 — tối đa 3 điểm:</b> Đúng căn cứ từ bài giảng (số liệu, nguyên tắc) và diễn đạt rõ ràng</div>
+          <div class="pts"></div>
+        </div>
+        <p class="case-total">Tổng điểm tự chấm Tình huống 2: <span data-total>—/10</span></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ HĐ4: điền khuyết ============ */
+  function norm(s){
+    return (s || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[–—−]/g, "-")
+      .replace(/\s+/g, "")
+      .replace(/,/g, ".")
+      .replace(/℃/g, "c")
+      .replace(/°c/g, "c");
+  }
+  var ANSWERS = {
+    1: ["170-180c"],
+    2: ["100-190c"],
+    3: ["8-12giờ", "8-12gio"],
+    4: ["½-1giờ", "½-1gio", "1/2-1giờ", "1/2-1gio", "0.5-1giờ", "0.5-1gio"],
+    5: ["65-80%"],
+    6: ["15-20%"],
+    7: ["0.03mg"],
+    8: ["565nm"]
+  };
+  var hd4Score = document.getElementById("hd4-score");
+  var hd4Note = document.getElementById("hd4-note");
+
+  document.getElementById("hd4-check").addEventListener("click", function(){
+    var score = 0;
+    for (var i = 1; i <= 8; i++){
+      var input = document.getElementById("b" + i);
+      var mark = document.querySelector('[data-mark="' + i + '"]');
+      var hint = document.querySelector('[data-hint="' + i + '"]');
+      var ok = ANSWERS[i].indexOf(norm(input.value)) !== -1;
+      input.classList.toggle("ok", ok);
+      input.classList.toggle("bad", !ok);
+      mark.textContent = ok ? "✓" : "✗";
+      mark.className = "blank-mark " + (ok ? "ok" : "bad");
+      hint.classList.toggle("show", !ok);
+      if (ok) score++;
+    }
+    hd4Score.innerHTML = 'Điểm HĐ4: <span class="good">' + score + "/8</span>";
+    hd4Note.classList.add("show");
+  });
+
+  document.getElementById("hd4-reset").addEventListener("click", function(){
+    for (var i = 1; i <= 8; i++){
+      var input = document.getElementById("b" + i);
+      input.value = "";
+      input.classList.remove("ok", "bad");
+      var mark = document.querySelector('[data-mark="' + i + '"]');
+      mark.textContent = "";
+      mark.className = "blank-mark";
+      document.querySelector('[data-hint="' + i + '"]').classList.remove("show");
+    }
+    hd4Score.textContent = "";
+    hd4Note.classList.remove("show");
+  });
+
+  /* ============ HĐ5: nối cột ============ */
+  var PARTS = {
+    partA: { map: {"1":"a","2":"b","3":"c","4":"d","5":"e","6":"f"}, distractors: ["g","h"], matched: 0, selectedA: null },
+    partB: { map: {"1":"a","2":"b","3":"c","4":"d","5":"e","6":"f"}, distractors: ["g","h"], matched: 0, selectedA: null }
+  };
+  var hd5Score = document.getElementById("hd5-score");
+  var hd5Note = document.getElementById("hd5-note");
+
+  function hd5Total(){
+    return PARTS.partA.matched + PARTS.partB.matched;
+  }
+  function updateHd5Score(){
+    hd5Score.innerHTML = "Điểm HĐ5: " + hd5Total() + "/12";
+    if (hd5Total() === 12) hd5Note.classList.add("show");
+  }
+  function setStatus(partEl, html){
+    partEl.querySelector("[data-status]").innerHTML = html;
+  }
+  function clearSelection(part){
+    if (part.selectedA){
+      part.selectedA.classList.remove("selected");
+      part.selectedA = null;
+    }
+  }
+  function tryPair(partId, aEl, bEl){
+    var part = PARTS[partId];
+    var aKey = aEl.getAttribute("data-a");
+    var bKey = bEl.getAttribute("data-b");
+    var partEl = document.getElementById(partId);
+    if (part.map[aKey] === bKey){
+      aEl.classList.add("matched"); aEl.disabled = true;
+      bEl.classList.add("matched"); bEl.disabled = true;
+      part.matched++;
+      setStatus(partEl, "Đúng cặp — đã ghi 1 điểm. Đã nối đúng " + part.matched + "/6 cặp của phần này.");
+    } else if (part.distractors.indexOf(bKey) !== -1){
+      bEl.classList.add("shake");
+      setTimeout(function(){ bEl.classList.remove("shake"); }, 350);
+      setStatus(partEl, '<span class="warn">Đây là nội dung thật trong bài giảng nhưng thuộc đối tượng khác — thử lại.</span>');
+    } else {
+      bEl.classList.add("shake");
+      setTimeout(function(){ bEl.classList.remove("shake"); }, 350);
+      setStatus(partEl, '<span class="warn">Chưa đúng cặp — thử lại với ý khác ở Cột B.</span>');
+    }
+    clearSelection(part);
+    updateHd5Score();
+  }
+
+  Object.keys(PARTS).forEach(function(partId){
+    var partEl = document.getElementById(partId);
+    var part = PARTS[partId];
+    setStatus(partEl, "Chạm một ý ở Cột A để bắt đầu nối.");
+
+    partEl.querySelectorAll("[data-a]").forEach(function(aEl){
+      aEl.setAttribute("draggable", "true");
+      aEl.addEventListener("click", function(){
+        if (aEl.classList.contains("matched")) return;
+        if (part.selectedA === aEl){ clearSelection(part); return; }
+        clearSelection(part);
+        part.selectedA = aEl;
+        aEl.classList.add("selected");
+        setStatus(partEl, "Đã chọn ý " + aEl.getAttribute("data-a") + " ở Cột A — giờ chạm ý đúng ở Cột B.");
+      });
+      aEl.addEventListener("dragstart", function(ev){
+        if (aEl.classList.contains("matched")){ ev.preventDefault(); return; }
+        ev.dataTransfer.setData("text/plain", partId + ":" + aEl.getAttribute("data-a"));
+      });
+    });
+
+    partEl.querySelectorAll("[data-b]").forEach(function(bEl){
+      bEl.addEventListener("click", function(){
+        if (bEl.classList.contains("matched")) return;
+        if (!part.selectedA){
+          setStatus(partEl, "Hãy chạm một ý ở Cột A trước, rồi chạm ý ở Cột B để nối.");
+          return;
+        }
+        tryPair(partId, part.selectedA, bEl);
+      });
+      bEl.addEventListener("dragover", function(ev){
+        if (!bEl.classList.contains("matched")) ev.preventDefault();
+      });
+      bEl.addEventListener("drop", function(ev){
+        ev.preventDefault();
+        if (bEl.classList.contains("matched")) return;
+        var data = (ev.dataTransfer.getData("text/plain") || "").split(":");
+        if (data.length === 2 && data[0] === partId){
+          var aEl = partEl.querySelector('[data-a="' + data[1] + '"]');
+          if (aEl && !aEl.classList.contains("matched")) tryPair(partId, aEl, bEl);
+        }
+      });
+    });
+  });
+
+  document.getElementById("hd5-reset").addEventListener("click", function(){
+    Object.keys(PARTS).forEach(function(partId){
+      var part = PARTS[partId];
+      part.matched = 0;
+      clearSelection(part);
+      var partEl = document.getElementById(partId);
+      partEl.querySelectorAll(".m-item").forEach(function(el){
+        el.classList.remove("matched", "selected");
+        el.disabled = false;
+      });
+      setStatus(partEl, "Chạm một ý ở Cột A để bắt đầu nối.");
+    });
+    hd5Note.classList.remove("show");
+    updateHd5Score();
+  });
+
+  /* ============ HĐ6: tự luận + tự chấm ============ */
+  document.querySelectorAll(".case").forEach(function(caseEl){
+    var modelBtn = caseEl.querySelector("[data-show-model]");
+    var model = caseEl.querySelector(".model");
+    var selfScore = caseEl.querySelector(".self-score");
+    modelBtn.addEventListener("click", function(){
+      model.classList.add("show");
+      selfScore.classList.add("show");
+      modelBtn.disabled = true;
+      modelBtn.textContent = "Đang hiện đáp án mẫu — hãy đối chiếu rồi tự chấm bên dưới";
+    });
+
+    var totalEl = caseEl.querySelector("[data-total]");
+    var crits = caseEl.querySelectorAll(".crit");
+    var chosen = {};
+    function updateTotal(){
+      var keys = Object.keys(chosen);
+      if (keys.length < crits.length){ totalEl.textContent = "—/10"; return; }
+      var sum = 0;
+      keys.forEach(function(k){ sum += chosen[k]; });
+      totalEl.textContent = sum + "/10";
+    }
+    crits.forEach(function(crit, ci){
+      var max = parseInt(crit.getAttribute("data-max"), 10);
+      var pts = crit.querySelector(".pts");
+      for (var v = 0; v <= max; v++){
+        (function(val){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = val;
+          b.setAttribute("aria-label", "Chọn " + val + " điểm");
+          b.addEventListener("click", function(){
+            chosen[ci] = val;
+            pts.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+            b.classList.add("on");
+            updateTotal();
+          });
+          pts.appendChild(b);
+        })(v);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
