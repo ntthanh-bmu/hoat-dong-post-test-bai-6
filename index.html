@@ -140,6 +140,40 @@
   }
   .note-box.show{display:block}
   .note-box strong{color:var(--ink)}
+  .hint-box{
+    display:none; margin-top:14px;
+    border:1px solid rgba(245,185,66,.55); border-radius:10px;
+    background:rgba(245,185,66,.09); padding:12px 14px;
+  }
+  .hint-box.show{display:block}
+  .hint-box b{color:var(--amber); display:block; margin-bottom:6px}
+  .hint-box ul{margin:0; padding-left:20px}
+  .hint-box li{margin:3px 0}
+  .retry-reminder{
+    display:none; margin-top:14px;
+    border:1px solid rgba(245,185,66,.55); border-radius:10px;
+    background:var(--amber-soft); padding:12px 14px; font-weight:700;
+  }
+  .retry-reminder.show{display:block}
+  .model-box{
+    display:none; margin-top:14px;
+    border:1px solid rgba(62,207,142,.5); border-radius:10px;
+    background:var(--green-soft); padding:12px 14px;
+  }
+  .model-box.show{display:block}
+  .model-box b{color:var(--green); display:block; margin-bottom:6px}
+  .model-box ul{margin:0; padding-left:20px}
+  .model-box li{margin:3px 0}
+  .m-item.paired{border-color:var(--amber); background:#1b3355; box-shadow:0 0 0 2px rgba(245,185,66,.35)}
+  .self-check{
+    display:none; margin-top:14px;
+    border:1px solid rgba(245,185,66,.55); border-radius:10px;
+    background:rgba(245,185,66,.09); padding:12px 14px;
+  }
+  .self-check.show{display:block}
+  .self-check b{color:var(--amber); display:block; margin-bottom:6px}
+  .self-check ul{margin:0; padding-left:20px}
+  .self-check li{margin:3px 0}
 
   /* ---------- HĐ5 ---------- */
   .match-part{margin-top:20px}
@@ -300,32 +334,32 @@
     <p class="act-meta">Mục tiêu LO2, LO4, LO8 · khoảng 10 phút · mỗi chỗ trống đúng 1 điểm (tối đa 8 điểm)</p>
     <div class="de-bai">
       <span class="db-label">Đề bài</span>
-      <p>Điền từ hoặc số còn thiếu vào 8 chỗ trống trong 2 đoạn văn dưới đây. Mỗi chỗ trống có một đáp án đúng theo bài giảng.</p>
+      <p>Hãy điền từ hoặc số còn thiếu vào 8 chỗ trống trong 2 đoạn văn dưới đây. Mỗi chỗ trống có một đáp án đúng theo bài giảng.</p>
     </div>
 
     <div class="passage">
       <h3>Đoạn A — Tính chất và tác dụng</h3>
       <p style="margin:0">Các barbiturat thăng hoa trong chân không ở
-        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[1]</span><input class="blank" id="b1" type="text" autocomplete="off" aria-label="Chỗ trống 1: nhiệt độ thăng hoa trong chân không" /><span class="blank-mark" data-mark="1"></span></span><span class="blank-hint" data-hint="1">Chưa đúng — xem lại mục 6.1 (tính chất của barbiturat).</span></span>,
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[1]</span><input class="blank" id="b1" type="text" autocomplete="off" aria-label="Chỗ trống 1: nhiệt độ thăng hoa trong chân không" /><span class="blank-mark" data-mark="1"></span></span><span class="blank-hint" data-hint="1">Chưa đúng — ôn lại tính chất của barbiturat: nhiệt độ thăng hoa trong chân không.</span></span>,
         điểm nóng chảy thay đổi từ
-        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[2]</span><input class="blank" id="b2" type="text" autocomplete="off" aria-label="Chỗ trống 2: khoảng điểm nóng chảy" /><span class="blank-mark" data-mark="2"></span></span><span class="blank-hint" data-hint="2">Chưa đúng — xem lại mục 6.1 (tính chất của barbiturat).</span></span>;
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[2]</span><input class="blank" id="b2" type="text" autocomplete="off" aria-label="Chỗ trống 2: khoảng điểm nóng chảy" /><span class="blank-mark" data-mark="2"></span></span><span class="blank-hint" data-hint="2">Chưa đúng — ôn lại tính chất của barbiturat: khoảng điểm nóng chảy.</span></span>;
         nhóm tác dụng dài gây ngủ trong
-        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[3]</span><input class="blank" id="b3" type="text" autocomplete="off" aria-label="Chỗ trống 3: thời gian gây ngủ của nhóm tác dụng dài" /><span class="blank-mark" data-mark="3"></span></span><span class="blank-hint" data-hint="3">Chưa đúng — xem lại mục 6.2 (phân nhóm theo thời gian tác dụng).</span></span>,
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[3]</span><input class="blank" id="b3" type="text" autocomplete="off" aria-label="Chỗ trống 3: thời gian gây ngủ của nhóm tác dụng dài" /><span class="blank-mark" data-mark="3"></span></span><span class="blank-hint" data-hint="3">Chưa đúng — ôn lại phân nhóm barbiturat theo thời gian gây ngủ: nhóm tác dụng dài.</span></span>,
         nhóm tác dụng rất ngắn gây ngủ trong
-        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[4]</span><input class="blank" id="b4" type="text" autocomplete="off" aria-label="Chỗ trống 4: thời gian gây ngủ của nhóm tác dụng rất ngắn" /><span class="blank-mark" data-mark="4"></span></span><span class="blank-hint" data-hint="4">Chưa đúng — xem lại mục 6.2 (phân nhóm theo thời gian tác dụng).</span></span>;
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[4]</span><input class="blank" id="b4" type="text" autocomplete="off" aria-label="Chỗ trống 4: thời gian gây ngủ của nhóm tác dụng rất ngắn" /><span class="blank-mark" data-mark="4"></span></span><span class="blank-hint" data-hint="4">Chưa đúng — ôn lại phân nhóm barbiturat theo thời gian gây ngủ: nhóm tác dụng rất ngắn.</span></span>;
         barbital đào thải qua nước tiểu với
-        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[5]</span><input class="blank" id="b5" type="text" autocomplete="off" aria-label="Chỗ trống 5: tỉ lệ barbital đào thải nguyên dạng" /><span class="blank-mark" data-mark="5"></span></span><span class="blank-hint" data-hint="5">Chưa đúng — xem lại mục 6.2 (thải trừ của barbital).</span></span>
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[5]</span><input class="blank" id="b5" type="text" autocomplete="off" aria-label="Chỗ trống 5: tỉ lệ barbital đào thải nguyên dạng" /><span class="blank-mark" data-mark="5"></span></span><span class="blank-hint" data-hint="5">Chưa đúng — ôn lại thải trừ của barbital qua nước tiểu.</span></span>
         nguyên dạng, hexobarbital đào thải
-        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[6]</span><input class="blank" id="b6" type="text" autocomplete="off" aria-label="Chỗ trống 6: tỉ lệ hexobarbital đào thải nguyên dạng" /><span class="blank-mark" data-mark="6"></span></span><span class="blank-hint" data-hint="6">Chưa đúng — xem lại mục 6.2 (thải trừ của hexobarbital).</span></span>
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[6]</span><input class="blank" id="b6" type="text" autocomplete="off" aria-label="Chỗ trống 6: tỉ lệ hexobarbital đào thải nguyên dạng" /><span class="blank-mark" data-mark="6"></span></span><span class="blank-hint" data-hint="6">Chưa đúng — ôn lại thải trừ của hexobarbital qua nước tiểu.</span></span>
         nguyên dạng.</p>
     </div>
 
     <div class="passage">
       <h3>Đoạn B — Kiểm nghiệm</h3>
       <p style="margin:0">Phản ứng Parris có độ nhạy
-        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[7]</span><input class="blank" id="b7" type="text" autocomplete="off" aria-label="Chỗ trống 7: độ nhạy của phản ứng Parris" /><span class="blank-mark" data-mark="7"></span></span><span class="blank-hint" data-hint="7">Chưa đúng — xem lại mục 6.6.1 (phản ứng Parris).</span></span>;
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[7]</span><input class="blank" id="b7" type="text" autocomplete="off" aria-label="Chỗ trống 7: độ nhạy của phản ứng Parris" /><span class="blank-mark" data-mark="7"></span></span><span class="blank-hint" data-hint="7">Chưa đúng — ôn lại độ nhạy của phản ứng Parris.</span></span>;
         phương pháp so màu đo độ hấp thu ở bước sóng
-        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[8]</span><input class="blank" id="b8" type="text" autocomplete="off" aria-label="Chỗ trống 8: bước sóng của phương pháp so màu" /><span class="blank-mark" data-mark="8"></span></span><span class="blank-hint" data-hint="8">Chưa đúng — xem lại mục 6.6.2 (phương pháp so màu).</span></span>.</p>
+        <span class="blank-wrap"><span class="blank-row"><span class="blank-num">[8]</span><input class="blank" id="b8" type="text" autocomplete="off" aria-label="Chỗ trống 8: bước sóng của phương pháp so màu" /><span class="blank-mark" data-mark="8"></span></span><span class="blank-hint" data-hint="8">Chưa đúng — ôn lại bước sóng đo của phương pháp so màu.</span></span>.</p>
     </div>
 
     <div class="actions">
@@ -333,6 +367,8 @@
       <button class="btn ghost" id="hd4-reset" type="button">Làm lại</button>
       <span class="score-line" id="hd4-score" aria-live="polite"></span>
     </div>
+    <div class="hint-box" id="hd4-hint"></div>
+    <div class="retry-reminder" id="hd4-rem"></div>
     <div class="note-box" id="hd4-note">
       <strong>Lưu ý hay nhầm:</strong> Hai khoảng nhiệt độ (thăng hoa 170–180°C và nóng chảy 100–190°C) — học theo cặp “hiện tượng – khoảng nhiệt độ”; hai tỉ lệ thải trừ (barbital 65–80% và hexobarbital 15–20%) — học theo cặp “thuốc – tỉ lệ”; 0,03 mg là độ nhạy của phản ứng Parris (định tính), 565 nm là bước sóng của phương pháp so màu (định lượng).
     </div>
@@ -347,7 +383,7 @@
     <p class="act-meta">Mục tiêu LO5, LO8 · khoảng 10 phút · mỗi cặp đúng 1 điểm (tối đa 12 điểm)</p>
     <div class="de-bai">
       <span class="db-label">Đề bài</span>
-      <p>Nối mỗi ý ở Cột A với đúng một ý ở Cột B. Mỗi phần có 2 ý ở Cột B không được dùng đến — đó là các ý gây nhiễu. Cách nối: chạm một ý ở Cột A rồi chạm một ý ở Cột B (trên máy tính có thể kéo – thả ý Cột A vào ý Cột B).</p>
+      <p>Hãy nối mỗi ý ở Cột A với đúng một ý ở Cột B. Mỗi phần có 2 ý ở Cột B không được dùng đến — đó là các ý gây nhiễu. Cách nối: chạm một ý ở Cột A rồi chạm một ý ở Cột B (trên máy tính có thể kéo – thả ý Cột A vào ý Cột B).</p>
     </div>
 
     <div class="match-part" id="partA">
@@ -405,9 +441,13 @@
     </div>
 
     <div class="actions">
-      <button class="btn ghost" id="hd5-reset" type="button">Làm lại HĐ5</button>
+      <button class="btn" id="hd5-check" type="button">Kiểm tra</button>
+      <button class="btn ghost" id="hd5-reset" type="button" disabled>Làm lại HĐ5</button>
       <span class="score-line" id="hd5-score" aria-live="polite">Điểm HĐ5: 0/12</span>
     </div>
+    <div class="hint-box" id="hd5-hint"></div>
+    <div class="retry-reminder" id="hd5-rem"></div>
+    <div class="model-box" id="hd5-model"></div>
     <div class="note-box" id="hd5-note">
       <strong>Mẹo học:</strong> Mỗi triệu chứng gắn với một hệ cơ quan, mỗi phương pháp kiểm nghiệm gắn với một đặc điểm riêng — học thuộc theo cặp “triệu chứng – hệ cơ quan” và “phương pháp – đặc điểm”.
     </div>
@@ -422,7 +462,7 @@
     <p class="act-meta">Mục tiêu LO6, LO8 · khoảng 15 phút · tự chấm theo 3 tiêu chí, mỗi tình huống 10 điểm (3/4/3)</p>
     <div class="de-bai">
       <span class="db-label">Đề bài</span>
-      <p>Viết phương án xử trí (3–5 câu) cho Tình huống 1 và viết cách giải thích kết quả xét nghiệm (3–5 câu) cho Tình huống 2. Tình huống đều là giả định, không phải ca bệnh thật.</p>
+      <p>Hãy viết phương án xử trí (3–5 câu) cho Tình huống 1 và viết cách giải thích kết quả xét nghiệm (3–5 câu) cho Tình huống 2. Tình huống đều là giả định, không phải ca bệnh thật.</p>
     </div>
 
     <div class="case" data-case="1">
@@ -430,8 +470,20 @@
       <p class="case-text">Người bệnh ngộ độc cấp thuốc ngủ, đã hôn mê: buồn ngủ, mất dần phản xạ, nhịp thở chậm và nông, huyết áp hạ. Hãy viết phương án xử trí của bạn (3–5 câu), trả lời: (a) trình tự xử trí gồm những bước nào; (b) rửa dạ dày bằng dung dịch nào và cho uống gì để hấp phụ độc chất; (c) tăng đào thải bằng những biện pháp nào, nêu dung dịch và liều lượng.</p>
       <textarea class="answer" rows="5" placeholder="Viết phương án xử trí của bạn (3–5 câu)…"></textarea>
       <div class="actions">
-        <button class="btn" type="button" data-show-model>Xem đáp án mẫu</button>
+        <button class="btn" type="button" data-show-model>Nộp bài</button>
       </div>
+      <div class="hint-box" data-hint-box><b>Gợi ý ôn tập</b><ul>
+        <li>Ôn lại trình tự xử trí ngộ độc cấp thuốc ngủ.</li>
+        <li>Ôn lại dung dịch rửa dạ dày và cách dùng than hoạt, sorbitol.</li>
+        <li>Ôn lại các biện pháp tăng đào thải và liều lượng từng dung dịch.</li>
+      </ul></div>
+      <div class="self-check" data-self-check><b>Tự kiểm tra trước khi nộp lại</b><ul>
+        <li>Đã nêu đủ trình tự xử trí (loại bỏ chất độc → đảm bảo thông khí → tăng đào thải)?</li>
+        <li>Đã nêu đúng dung dịch rửa dạ dày và thuốc uống để hấp phụ độc chất?</li>
+        <li>Đã nêu đủ ba biện pháp tăng đào thải kèm dung dịch và liều lượng?</li>
+        <li>Đã nêu lọc ngoài thận?</li>
+      </ul></div>
+      <div class="retry-reminder" data-reminder></div>
       <div class="model">
         <span class="m-label">Đáp án mẫu — Tình huống 1</span>
         <p>Loại bỏ chất độc; rửa dạ dày bằng NaCl 0,9% hoặc KMnO₄ 0,1% ngay cả khi ngộ độc từ lâu, lấy dịch rửa dạ dày để tìm độc chất; cho uống than hoạt để hấp phụ độc chất hoặc cho uống sorbitol 1–2 g/kg. Đảm bảo thông khí: đặt ống nội khí quản, hút đờm, hô hấp nhân tạo, mở khí quản nếu cần. Tăng đào thải: gây lợi tiểu cưỡng bức bằng cách truyền NaCl 0,9% hoặc glucose 5% (4–6 lít/ngày); lợi niệu thẩm thấu bằng cách truyền tĩnh mạch chậm dung dịch manitol 100 g/L; kiềm hóa huyết tương bằng cách truyền tĩnh mạch dung dịch NaHCO₃ 1,4% (0,5–1 lít); lọc ngoài thận.</p>
@@ -459,8 +511,19 @@
       <p class="case-text">Nạn nhân uống thuốc ngủ, mẫu phủ tạng tìm thấy vài centigam barbiturat; tỉ số (barbiturat/máu)/(barbiturat/gan) khoảng 1, nạn nhân uống thuốc cách đây 5 giờ. Hãy viết cách giải thích kết quả của bạn (3–5 câu), trả lời: (a) tỉ số khoảng 1 gợi ý điều gì khi nạn nhân uống thuốc cách đây 5 giờ; (b) lượng barbiturat tìm thấy trong phủ tạng gợi ý liều uống là bao nhiêu; (c) vì sao không kết luận ngộ độc bằng nồng độ barbiturat trong máu.</p>
       <textarea class="answer" rows="5" placeholder="Viết cách giải thích kết quả của bạn (3–5 câu)…"></textarea>
       <div class="actions">
-        <button class="btn" type="button" data-show-model>Xem đáp án mẫu</button>
+        <button class="btn" type="button" data-show-model>Nộp bài</button>
       </div>
+      <div class="hint-box" data-hint-box><b>Gợi ý ôn tập</b><ul>
+        <li>Ôn lại cách giải thích tỉ số (barbiturat/máu)/(barbiturat/gan) theo thời gian uống thuốc.</li>
+        <li>Ôn lại cách ước lượng liều uống theo lượng barbiturat trong phủ tạng.</li>
+        <li>Ôn lại vì sao nồng độ barbiturat trong máu không đủ để kết luận ngộ độc.</li>
+      </ul></div>
+      <div class="self-check" data-self-check><b>Tự kiểm tra trước khi nộp lại</b><ul>
+        <li>Đã giải thích tỉ số theo thời gian uống thuốc (còn giá trị hay không)?</li>
+        <li>Đã ước lượng liều uống theo lượng barbiturat trong phủ tạng?</li>
+        <li>Đã giải thích vì sao không kết luận ngộ độc bằng nồng độ trong máu?</li>
+      </ul></div>
+      <div class="retry-reminder" data-reminder></div>
       <div class="model">
         <span class="m-label">Đáp án mẫu — Tình huống 2</span>
         <p>Tỉ số (barbiturat/máu)/(barbiturat/gan) khoảng 1 gợi ý ngộ độc trường diễn, vì nạn nhân uống thuốc cách đây 5 giờ nên tỉ số còn giá trị (tỉ số mất giá trị khi đã uống từ 12–15 giờ trở lên). Lượng barbiturat tìm thấy trong phủ tạng là vài centigam nên liều uống không quá 2 gam (theo Kohn-Abrest). Không kết luận ngộ độc bằng nồng độ barbiturat trong máu vì việc xác định nồng độ không có cơ sở kết luận ngộ độc (do nồng độ gây độc thay đổi tùy loại barbiturat) — cần xác định rõ barbiturat loại nào, đồng thời xem xét sự nhạy cảm của từng cá thể và sự có mặt các chất làm tăng tác dụng của barbiturat (rượu, morphin, clopromazin…).</p>
@@ -490,6 +553,8 @@
 (function(){
   "use strict";
 
+  var REMINDER_PT="Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.";
+
   /* ============ HĐ4: điền khuyết ============ */
   function norm(s){
     return (s || "")
@@ -511,11 +576,30 @@
     7: ["0.03mg"],
     8: ["565nm"]
   };
+  var HD4_ANSWERS_TEXT={1:"170–180°C",2:"100–190°C",3:"8–12 giờ",4:"½–1 giờ",5:"65–80%",6:"15–20%",7:"0,03 mg",8:"565 nm"};
+  var HD4_HINTS={
+    1:"Ôn lại tính chất của barbiturat: nhiệt độ thăng hoa trong chân không.",
+    2:"Ôn lại tính chất của barbiturat: khoảng điểm nóng chảy.",
+    3:"Ôn lại phân nhóm barbiturat theo thời gian gây ngủ: nhóm tác dụng dài.",
+    4:"Ôn lại phân nhóm barbiturat theo thời gian gây ngủ: nhóm tác dụng rất ngắn.",
+    5:"Ôn lại thải trừ của barbital qua nước tiểu.",
+    6:"Ôn lại thải trừ của hexobarbital qua nước tiểu.",
+    7:"Ôn lại độ nhạy của phản ứng Parris.",
+    8:"Ôn lại bước sóng đo của phương pháp so màu."
+  };
+  var hd4Attempts=0, hd4RetryUsed=false, hd4Done=false;
   var hd4Score = document.getElementById("hd4-score");
   var hd4Note = document.getElementById("hd4-note");
+  var hd4HintEl = document.getElementById("hd4-hint");
+  var hd4RemEl = document.getElementById("hd4-rem");
+  var hd4CheckBtn = document.getElementById("hd4-check");
+  var hd4ResetBtn = document.getElementById("hd4-reset");
+  hd4ResetBtn.disabled=true;
 
-  document.getElementById("hd4-check").addEventListener("click", function(){
-    var score = 0;
+  hd4CheckBtn.addEventListener("click", function(){
+    if(hd4Done) return;
+    hd4Attempts++;
+    var score = 0, wrong = [];
     for (var i = 1; i <= 8; i++){
       var input = document.getElementById("b" + i);
       var mark = document.querySelector('[data-mark="' + i + '"]');
@@ -525,14 +609,38 @@
       input.classList.toggle("bad", !ok);
       mark.textContent = ok ? "✓" : "✗";
       mark.className = "blank-mark " + (ok ? "ok" : "bad");
-      hint.classList.toggle("show", !ok);
+      if (ok){ hint.classList.remove("show"); }
+      else {
+        wrong.push(i);
+        if(hd4Attempts === 1){ hint.textContent = HD4_HINTS[i]; hint.classList.add("show"); }
+        else { hint.textContent = "Đáp án đúng: " + HD4_ANSWERS_TEXT[i]; hint.classList.add("show"); }
+      }
       if (ok) score++;
     }
     hd4Score.innerHTML = 'Điểm HĐ4: <span class="good">' + score + "/8</span>";
-    hd4Note.classList.add("show");
+    if(score === 8){
+      hd4Done = true;
+      hd4Note.classList.add("show");
+      hd4HintEl.classList.remove("show"); hd4RemEl.classList.remove("show");
+      hd4CheckBtn.disabled = true; hd4ResetBtn.disabled = true;
+      return;
+    }
+    if(hd4Attempts === 1){
+      hd4HintEl.innerHTML = "<b>Gợi ý ôn tập</b><ul>" + wrong.map(function(n){ return "<li>Chỗ trống [" + n + "]: " + HD4_HINTS[n] + "</li>"; }).join("") + "</ul>";
+      hd4HintEl.classList.add("show");
+      hd4RemEl.textContent = REMINDER_PT; hd4RemEl.classList.add("show");
+      hd4ResetBtn.disabled = false;
+    } else {
+      hd4Note.classList.add("show");
+      hd4Done = true;
+      hd4HintEl.classList.remove("show"); hd4RemEl.classList.remove("show");
+      hd4CheckBtn.disabled = true; hd4ResetBtn.disabled = true;
+    }
   });
 
-  document.getElementById("hd4-reset").addEventListener("click", function(){
+  hd4ResetBtn.addEventListener("click", function(){
+    if(hd4Done || hd4Attempts !== 1 || hd4RetryUsed) return;
+    hd4RetryUsed = true;
     for (var i = 1; i <= 8; i++){
       var input = document.getElementById("b" + i);
       input.value = "";
@@ -544,12 +652,22 @@
     }
     hd4Score.textContent = "";
     hd4Note.classList.remove("show");
+    hd4HintEl.classList.remove("show"); hd4RemEl.classList.remove("show");
+    hd4ResetBtn.disabled = true;
   });
 
   /* ============ HĐ5: nối cột ============ */
   var PARTS = {
-    partA: { map: {"1":"a","2":"b","3":"c","4":"d","5":"e","6":"f"}, distractors: ["g","h"], matched: 0, selectedA: null },
-    partB: { map: {"1":"a","2":"b","3":"c","4":"d","5":"e","6":"f"}, distractors: ["g","h"], matched: 0, selectedA: null }
+    partA: { map: {"1":"a","2":"b","3":"c","4":"d","5":"e","6":"f"}, distractors: ["g","h"], matched: 0, selectedA: null, pairs: {} },
+    partB: { map: {"1":"a","2":"b","3":"c","4":"d","5":"e","6":"f"}, distractors: ["g","h"], matched: 0, selectedA: null, pairs: {} }
+  };
+  var hd5Attempts=0, hd5RetryUsed=false, hd5Done=false;
+  var hd5HintEl=document.getElementById("hd5-hint"), hd5RemEl=document.getElementById("hd5-rem"), hd5ModelEl=document.getElementById("hd5-model");
+  var hd5CheckBtn=document.getElementById("hd5-check"), hd5ResetBtn=document.getElementById("hd5-reset");
+  hd5ResetBtn.disabled=true;
+  var HD5_HINTS={
+    partA:{"1":"Ôn lại triệu chứng ngộ độc cấp trên thần kinh trung ương và ý thức.","2":"Ôn lại triệu chứng ngộ độc cấp ở mắt (đồng tử).","3":"Ôn lại triệu chứng ngộ độc cấp ở da và chuyển hóa chung.","4":"Ôn lại triệu chứng ngộ độc cấp trên hô hấp.","5":"Ôn lại triệu chứng ngộ độc cấp trên tuần hoàn.","6":"Ôn lại kết cục của ngộ độc cấp."},
+    partB:{"1":"Ôn lại kết quả định tính của thuốc thử Millon.","2":"Ôn lại kết quả định tính với H2SO4.","3":"Ôn lại kết quả của phản ứng Parris.","4":"Ôn lại đặc điểm của sắc ký lớp mỏng.","5":"Ôn lại đặc điểm của phương pháp so màu.","6":"Ôn lại đặc điểm của sắc ký khí."}
   };
   var hd5Score = document.getElementById("hd5-score");
   var hd5Note = document.getElementById("hd5-note");
@@ -570,27 +688,35 @@
       part.selectedA = null;
     }
   }
+  function unpair(partId, aKey){
+    var part = PARTS[partId];
+    var bKey = part.pairs[aKey];
+    if(!bKey) return;
+    delete part.pairs[aKey];
+    var partEl = document.getElementById(partId);
+    var aEl = partEl.querySelector('[data-a="' + aKey + '"]');
+    var bEl = partEl.querySelector('[data-b="' + bKey + '"]');
+    if(aEl) aEl.classList.remove("paired");
+    if(bEl) bEl.classList.remove("paired");
+  }
   function tryPair(partId, aEl, bEl){
     var part = PARTS[partId];
     var aKey = aEl.getAttribute("data-a");
     var bKey = bEl.getAttribute("data-b");
     var partEl = document.getElementById(partId);
-    if (part.map[aKey] === bKey){
-      aEl.classList.add("matched"); aEl.disabled = true;
-      bEl.classList.add("matched"); bEl.disabled = true;
-      part.matched++;
-      setStatus(partEl, "Đúng cặp — đã ghi 1 điểm. Đã nối đúng " + part.matched + "/6 cặp của phần này.");
-    } else if (part.distractors.indexOf(bKey) !== -1){
-      bEl.classList.add("shake");
-      setTimeout(function(){ bEl.classList.remove("shake"); }, 350);
-      setStatus(partEl, '<span class="warn">Đây là nội dung thật trong bài giảng nhưng thuộc đối tượng khác — thử lại.</span>');
-    } else {
-      bEl.classList.add("shake");
-      setTimeout(function(){ bEl.classList.remove("shake"); }, 350);
-      setStatus(partEl, '<span class="warn">Chưa đúng cặp — thử lại với ý khác ở Cột B.</span>');
+    if(aEl.classList.contains("matched") || bEl.classList.contains("matched")) return;
+    if(part.pairs[aKey] === bKey){
+      unpair(partId, aKey);
+      clearSelection(part);
+      setStatus(partEl, "Đã gỡ nối tạm — chạm một ý ở Cột A để nối lại.");
+      return;
     }
+    Object.keys(part.pairs).forEach(function(k){ if(part.pairs[k] === bKey) unpair(partId, k); });
+    if(part.pairs[aKey]) unpair(partId, aKey);
+    part.pairs[aKey] = bKey;
+    aEl.classList.add("paired"); bEl.classList.add("paired");
+    setStatus(partEl, "Đã nối tạm ý " + aKey + " với ý " + bKey.toUpperCase() + " — bấm “Kiểm tra” để chấm cả phần.");
     clearSelection(part);
-    updateHd5Score();
   }
 
   Object.keys(PARTS).forEach(function(partId){
@@ -602,6 +728,11 @@
       aEl.setAttribute("draggable", "true");
       aEl.addEventListener("click", function(){
         if (aEl.classList.contains("matched")) return;
+        if (aEl.classList.contains("paired")){
+          unpair(partId, aEl.getAttribute("data-a"));
+          setStatus(partEl, "Đã gỡ nối tạm — chạm một ý ở Cột A để nối lại.");
+          return;
+        }
         if (part.selectedA === aEl){ clearSelection(part); return; }
         clearSelection(part);
         part.selectedA = aEl;
@@ -638,20 +769,76 @@
     });
   });
 
-  document.getElementById("hd5-reset").addEventListener("click", function(){
+  hd5CheckBtn.addEventListener("click", function(){
+    if(hd5Done) return;
+    hd5Attempts++;
+    var wrongHints = [];
     Object.keys(PARTS).forEach(function(partId){
       var part = PARTS[partId];
-      part.matched = 0;
+      var partEl = document.getElementById(partId);
+      Object.keys(part.map).forEach(function(aKey){
+        var aEl = partEl.querySelector('[data-a="' + aKey + '"]');
+        if(aEl.classList.contains("matched")) return;
+        var bKey = part.pairs[aKey];
+        if(bKey && part.map[aKey] === bKey){
+          var bEl = partEl.querySelector('[data-b="' + bKey + '"]');
+          aEl.classList.remove("paired"); bEl.classList.remove("paired");
+          aEl.classList.add("matched"); aEl.disabled = true;
+          bEl.classList.add("matched"); bEl.disabled = true;
+          part.matched++;
+          delete part.pairs[aKey];
+        } else {
+          if(bKey) unpair(partId, aKey);
+          wrongHints.push("<li>" + HD5_HINTS[partId][aKey] + "</li>");
+        }
+      });
+      setStatus(partEl, part.matched === 6 ? "Đúng cả 6/6 cặp của phần này." : "Đã nối đúng " + part.matched + "/6 cặp của phần này.");
+    });
+    updateHd5Score();
+    if(hd5Total() === 12){
+      hd5Done = true;
+      hd5Note.classList.add("show");
+      hd5HintEl.classList.remove("show"); hd5RemEl.classList.remove("show");
+      hd5CheckBtn.disabled = true; hd5ResetBtn.disabled = true;
+      return;
+    }
+    if(hd5Attempts === 1){
+      hd5HintEl.innerHTML = "<b>Gợi ý ôn tập</b><ul>" + wrongHints.join("") + "</ul>";
+      hd5HintEl.classList.add("show");
+      hd5RemEl.textContent = REMINDER_PT; hd5RemEl.classList.add("show");
+      hd5ResetBtn.disabled = false;
+    } else {
+      var items = [];
+      Object.keys(PARTS).forEach(function(partId){
+        var part = PARTS[partId];
+        var partEl = document.getElementById(partId);
+        Object.keys(part.map).forEach(function(aKey){
+          var aTxt = partEl.querySelector('[data-a="' + aKey + '"]').children[1].textContent.trim();
+          var bTxt = partEl.querySelector('[data-b="' + part.map[aKey] + '"]').children[1].textContent.trim();
+          items.push("<li>" + aTxt + " → " + bTxt + "</li>");
+        });
+      });
+      hd5ModelEl.innerHTML = "<b>Đáp án đúng</b><ul>" + items.join("") + "</ul>";
+      hd5ModelEl.classList.add("show");
+      hd5Note.classList.add("show");
+      hd5Done = true;
+      hd5HintEl.classList.remove("show"); hd5RemEl.classList.remove("show");
+      hd5CheckBtn.disabled = true; hd5ResetBtn.disabled = true;
+    }
+  });
+
+  hd5ResetBtn.addEventListener("click", function(){
+    if(hd5Done || hd5Attempts !== 1 || hd5RetryUsed) return;
+    hd5RetryUsed = true;
+    Object.keys(PARTS).forEach(function(partId){
+      var part = PARTS[partId];
+      Object.keys(part.pairs).forEach(function(k){ unpair(partId, k); });
       clearSelection(part);
       var partEl = document.getElementById(partId);
-      partEl.querySelectorAll(".m-item").forEach(function(el){
-        el.classList.remove("matched", "selected");
-        el.disabled = false;
-      });
       setStatus(partEl, "Chạm một ý ở Cột A để bắt đầu nối.");
     });
-    hd5Note.classList.remove("show");
-    updateHd5Score();
+    hd5HintEl.classList.remove("show"); hd5RemEl.classList.remove("show");
+    hd5ResetBtn.disabled = true;
   });
 
   /* ============ HĐ6: tự luận + tự chấm ============ */
@@ -659,11 +846,37 @@
     var modelBtn = caseEl.querySelector("[data-show-model]");
     var model = caseEl.querySelector(".model");
     var selfScore = caseEl.querySelector(".self-score");
+    var answerEl = caseEl.querySelector("textarea.answer");
+    var hintBox = caseEl.querySelector("[data-hint-box]");
+    var selfCheck = caseEl.querySelector("[data-self-check]");
+    var reminderEl = caseEl.querySelector("[data-reminder]");
+    var hintHtml = hintBox.innerHTML;
+    var hd6Attempts = 0, hd6Done = false;
     modelBtn.addEventListener("click", function(){
-      model.classList.add("show");
-      selfScore.classList.add("show");
-      modelBtn.disabled = true;
-      modelBtn.textContent = "Đang hiện đáp án mẫu — hãy đối chiếu rồi tự chấm bên dưới";
+      if(hd6Done) return;
+      if(!answerEl.value.trim()){
+        hintBox.innerHTML = "<b>Gợi ý ôn tập</b><ul><li>Hãy viết phương án của bạn vào ô trống trước khi nộp bài.</li></ul>";
+        hintBox.classList.add("show");
+        return;
+      }
+      hd6Attempts++;
+      if(hd6Attempts === 1){
+        hintBox.innerHTML = hintHtml;
+        hintBox.classList.add("show");
+        selfCheck.classList.add("show");
+        reminderEl.textContent = REMINDER_PT;
+        reminderEl.classList.add("show");
+        modelBtn.textContent = "Nộp lại bài (lần 2)";
+      } else {
+        hintBox.classList.remove("show");
+        selfCheck.classList.remove("show");
+        reminderEl.classList.remove("show");
+        model.classList.add("show");
+        selfScore.classList.add("show");
+        hd6Done = true;
+        modelBtn.disabled = true;
+        modelBtn.textContent = "Đang hiện đáp án mẫu — hãy đối chiếu rồi tự chấm bên dưới";
+      }
     });
 
     var totalEl = caseEl.querySelector("[data-total]");
